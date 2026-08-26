@@ -180,8 +180,14 @@ function renderCartPage() {
     if (!p) return;
     const lineTotal = p.price * item.qty;
     subtotal += lineTotal;
+    
+    // Display image if available, otherwise use emoji
+    const media = p.image
+      ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`
+      : (p.emoji || "📦");
+    
     itemsHtml += `<div class="cart-item">
-      <div class="cart-item-img">${p.emoji}</div>
+      <div class="cart-item-img">${media}</div>
       <div class="cart-item-info"><h3>${p.name}</h3><div class="price">${formatPrice(p.price)}</div></div>
       <div class="qty-control">
         <button onclick="updateQty(${p.id}, ${item.qty - 1})">−</button>
